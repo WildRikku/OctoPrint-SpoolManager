@@ -228,7 +228,7 @@ class SpoolmanagerPlugin(
                 path = fileData["path"]
                 if origin is not None and path is not None:
                     metadata = self._file_manager.get_metadata(origin, path)
-                    if "analysis" in metadata:
+                    if metadata and "analysis" in metadata:
                         if "filament" in metadata["analysis"]:
                             for toolName, toolData in metadata["analysis"]["filament"].items():
                                 toolIndex = int(toolName[4:])
